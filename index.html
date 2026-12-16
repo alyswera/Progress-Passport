@@ -166,7 +166,7 @@
   <!-- ========================================================= -->
   <!-- VIEW 1: CLEAN KID & PARENT ANIMATED PREVIEW               -->
   <!-- ========================================================= -->
-  <main id="view-preview" class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main id="view-preview" class="max-w-3xl mx-auto px-4 py-3 sm:py-4">
 
     <!-- Stage A: 3D Passport Cover -->
     <section id="passport-cover-view" class="passport-stage flex flex-col items-center justify-center py-4 sm:py-8">
@@ -210,7 +210,7 @@
     <!-- Stage B: Clean, Uncluttered Passport Spread -->
     <section id="passport-spread-view" class="hidden">
       <!-- Subtle Action Bar -->
-      <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <button id="btn-close-cover" type="button"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition cursor-pointer">
@@ -229,10 +229,10 @@
             <i id="icon-sound" data-lucide="volume-2" class="w-3.5 h-3.5 text-teal-600"></i>
             <span id="label-sound">Sound On</span>
           </button>
-          <button id="btn-print" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition cursor-pointer">
-            <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-500"></i>
-            <span>Print</span>
+          <button id="btn-download" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition active:scale-95 cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download</span>
           </button>
         </div>
       </div>
@@ -240,80 +240,80 @@
       <!-- Main Passport Card -->
       <div class="passport-paper rounded-3xl border border-slate-200/90 overflow-hidden">
 
-        <!-- Navy Hero Header (Inspired by Reference 2) -->
-        <div class="bg-[#112D52] text-white px-6 sm:px-8 py-7 relative overflow-hidden">
-          <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full border border-white/10 pointer-events-none"></div>
-          <div class="absolute right-6 top-6 w-14 h-14 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-sky-300">
-            <i data-lucide="plane" class="w-6 h-6"></i>
+        <!-- Navy Hero Header (Compact) -->
+        <div class="bg-[#112D52] text-white px-5 sm:px-6 py-4 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full border border-white/10 pointer-events-none"></div>
+          <div class="absolute right-5 top-4 w-10 h-10 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-sky-300">
+            <i data-lucide="plane" class="w-4 h-4"></i>
           </div>
 
-          <div class="text-[11px] font-bold tracking-widest uppercase text-sky-300 mb-1.5">
+          <div class="text-[10px] font-bold tracking-widest uppercase text-sky-300 mb-0.5">
             51TALK · MY LEARNING JOURNEY
           </div>
-          <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            MY ENGLISH<br class="sm:hidden" /> ADVENTURE PASSPORT
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+            MY ENGLISH ADVENTURE PASSPORT
           </h2>
-          <p class="text-slate-300 text-xs sm:text-sm mt-2">
+          <p class="text-slate-300 text-xs mt-1">
             Small steps. Big confidence. A whole new world.
           </p>
         </div>
 
-        <!-- Student Identity Strip -->
-        <div class="bg-white px-6 sm:px-8 py-4 border-b border-dashed border-slate-200 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-200 to-orange-200 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+        <!-- Student Identity Strip (Compact) -->
+        <div class="bg-white px-5 sm:px-6 py-2.5 border-b border-dashed border-slate-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-200 to-orange-200 flex items-center justify-center text-xl shrink-0 shadow-sm">
               🦁
             </div>
             <div class="min-w-0">
-              <div id="prev-name" class="font-display text-lg sm:text-xl font-bold text-[#112D52] truncate">Little Explorer</div>
-              <div id="prev-date" class="text-[11px] font-semibold tracking-wide uppercase text-slate-400">MY ADVENTURE STARTED · 16 DEC 2026</div>
+              <div id="prev-name" class="font-display text-base sm:text-lg font-bold text-[#112D52] truncate">Little Explorer</div>
+              <div id="prev-date" class="text-[10px] font-semibold tracking-wide uppercase text-slate-400">MY ADVENTURE STARTED · 16 DEC 2026</div>
             </div>
           </div>
-          <span id="prev-level" class="px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-extrabold tracking-wide uppercase shrink-0">
+          <span id="prev-level" class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-[11px] font-extrabold tracking-wide uppercase shrink-0">
             LEVEL 1
           </span>
         </div>
 
-        <!-- Level Progress Bar -->
-        <div class="px-6 sm:px-8 pt-6 pb-2">
-          <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider mb-2">
+        <!-- Level Progress Bar (Compact) -->
+        <div class="px-5 sm:px-6 pt-3.5 pb-1">
+          <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
             <span class="text-[#112D52]">MY LEVEL PROGRESS</span>
             <span id="prev-pct" class="text-sky-600">0% COMPLETE</span>
           </div>
-          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
             <div id="prev-bar" class="h-full bg-gradient-to-r from-sky-500 via-teal-500 to-amber-400 rounded-full transition-all duration-700" style="width: 0%;"></div>
           </div>
-          <p id="prev-status-msg" class="text-xs text-slate-500 mt-2">
+          <p id="prev-status-msg" class="text-[11px] text-slate-500 mt-1.5">
             Your adventure is just beginning. Let's collect your first star!
           </p>
         </div>
 
-        <!-- Section 1: MY SPECIAL MOMENTS (6 Clean Cards) -->
-        <div class="px-6 sm:px-8 py-5">
-          <div class="flex items-center justify-between mb-3.5">
-            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#112D52] flex items-center gap-2">
-              <span class="text-base">🌟</span>
+        <!-- Section 1: MY SPECIAL MOMENTS (Compact 3x2) -->
+        <div class="px-5 sm:px-6 py-3">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#112D52] flex items-center gap-1.5">
+              <span>🌟</span>
               <span>MY SPECIAL MOMENTS</span>
             </h3>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ACHIEVEMENT STAMPS</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ACHIEVEMENT STAMPS</span>
           </div>
 
-          <div id="moments-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div id="moments-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <!-- Rendered dynamically -->
           </div>
         </div>
 
-        <!-- Section 2: MY UNIT TRAIL -->
-        <div class="px-6 sm:px-8 pt-2 pb-8">
-          <div class="flex items-center justify-between mb-3.5">
-            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#112D52] flex items-center gap-2">
-              <span class="text-base">🧭</span>
+        <!-- Section 2: MY UNIT TRAIL (Compact 4-col) -->
+        <div class="px-5 sm:px-6 pt-1 pb-5">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#112D52] flex items-center gap-1.5">
+              <span>🧭</span>
               <span>MY UNIT TRAIL</span>
             </h3>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ONE UNIT AT A TIME</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ONE UNIT AT A TIME</span>
           </div>
 
-          <div id="units-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div id="units-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <!-- Rendered dynamically -->
           </div>
         </div>
@@ -661,15 +661,15 @@
       allMoments.forEach((m, idx) => {
         const card = document.createElement('div');
         if (m.unlocked) {
-          card.className = 'moment-card unlocked rounded-2xl border-2 p-4 text-center cursor-pointer bg-white shadow-sm';
+          card.className = 'moment-card unlocked rounded-xl border-2 p-2.5 text-center cursor-pointer bg-white shadow-sm';
           card.style.borderColor = m.color + '66';
           card.style.backgroundColor = m.bg;
           card.innerHTML = `
-            <div class="stamp-target mx-auto w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-2 ${animate ? 'opacity-0' : ''}">
+            <div class="stamp-target mx-auto w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center text-lg mb-1 ${animate ? 'opacity-0' : ''}">
               ${m.emoji}
             </div>
-            <div class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wide" style="color:${m.color}">${m.cardTitle}</div>
-            <div class="text-[11px] font-medium text-slate-600 mt-0.5">${m.cardDesc}</div>
+            <div class="font-display text-xs font-extrabold uppercase tracking-wide leading-tight" style="color:${m.color}">${m.cardTitle}</div>
+            <div class="text-[10px] font-medium text-slate-600 mt-0.5">${m.cardDesc}</div>
           `;
           if (animate) {
             const target = card.querySelector('.stamp-target');
@@ -687,13 +687,13 @@
             card.querySelector('.stamp-target').classList.add('stamp-animate');
           });
         } else {
-          card.className = 'moment-card rounded-2xl border border-dashed border-slate-300 bg-white/60 p-4 text-center opacity-70';
+          card.className = 'moment-card rounded-xl border border-dashed border-slate-300 bg-white/60 p-2.5 text-center opacity-70';
           card.innerHTML = `
-            <div class="mx-auto w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-xl grayscale opacity-50 mb-2">
+            <div class="mx-auto w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-base grayscale opacity-50 mb-1">
               ${m.emoji}
             </div>
-            <div class="font-display text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-400">${m.cardTitle}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">${m.cardDesc}</div>
+            <div class="font-display text-xs font-bold uppercase tracking-wide leading-tight text-slate-400">${m.cardTitle}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${m.cardDesc}</div>
           `;
         }
         momentsGrid.appendChild(card);
@@ -707,13 +707,13 @@
         const numStr = String(i + 1).padStart(2, '0');
         const uCard = document.createElement('div');
         if (done) {
-          uCard.className = 'moment-card unlocked rounded-2xl border-2 border-teal-400/70 bg-teal-50/70 p-3.5 text-center cursor-pointer shadow-sm';
+          uCard.className = 'moment-card unlocked rounded-xl border-2 border-teal-400/70 bg-teal-50/70 p-2.5 text-center cursor-pointer shadow-sm';
           uCard.innerHTML = `
-            <div class="unit-target mx-auto w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center mb-1.5 ${animate ? 'opacity-0' : ''}">
-              <i data-lucide="check" class="w-4 h-4"></i>
+            <div class="unit-target mx-auto w-7 h-7 rounded-full bg-teal-600 text-white flex items-center justify-center mb-1 ${animate ? 'opacity-0' : ''}">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
             </div>
-            <div class="text-xs font-extrabold text-[#112D52]">UNIT ${numStr}</div>
-            <div class="text-[11px] font-bold text-teal-700">Completed ★</div>
+            <div class="text-[11px] font-extrabold text-[#112D52]">UNIT ${numStr}</div>
+            <div class="text-[10px] font-bold text-teal-700">Completed ★</div>
           `;
           if (animate) {
             const target = uCard.querySelector('.unit-target');
@@ -727,13 +727,13 @@
             fireConfetti(true);
           });
         } else {
-          uCard.className = 'rounded-2xl border border-slate-200 bg-white p-3.5 text-center opacity-75';
+          uCard.className = 'rounded-xl border border-slate-200 bg-white p-2.5 text-center opacity-75';
           uCard.innerHTML = `
-            <div class="mx-auto w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-1.5">
-              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <div class="mx-auto w-7 h-7 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-1">
+              <i data-lucide="lock" class="w-3 h-3"></i>
             </div>
-            <div class="text-xs font-bold text-slate-400">UNIT ${numStr}</div>
-            <div class="text-[11px] text-slate-400">Not yet</div>
+            <div class="text-[11px] font-bold text-slate-400">UNIT ${numStr}</div>
+            <div class="text-[10px] text-slate-400">Not yet</div>
           `;
         }
         unitsGrid.appendChild(uCard);
@@ -819,7 +819,216 @@
     document.getElementById('btn-open-passport').addEventListener('click', () => openPassport(true));
     document.getElementById('btn-close-cover').addEventListener('click', closePassport);
     document.getElementById('btn-replay').addEventListener('click', replayAnimation);
-    document.getElementById('btn-print').addEventListener('click', () => window.print());
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function downloadPassportCard() {
+      const stats = getComputedStats();
+      const name = (state.name || '').trim() || 'Little Explorer';
+      const unitRows = Math.ceil(stats.n / 4);
+      const W = 1080;
+      const H = 920 + unitRows * 115;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Outer background
+      ctx.fillStyle = '#F1F5F9';
+      ctx.fillRect(0, 0, W, H);
+
+      // Main card paper
+      roundRectPath(ctx, 40, 40, W - 80, H - 80, 32);
+      ctx.fillStyle = '#FFFDF8';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.stroke();
+
+      // Navy Header
+      ctx.save();
+      roundRectPath(ctx, 40, 40, W - 80, 190, 32);
+      ctx.clip();
+      ctx.fillStyle = '#112D52';
+      ctx.fillRect(40, 40, W - 80, 190);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath();
+      ctx.arc(W - 110, 95, 110, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText('51TALK  ·  MY LEARNING JOURNEY', 84, 92);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 40px Inter, sans-serif';
+      ctx.fillText('MY ENGLISH ADVENTURE PASSPORT', 84, 146);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '20px Inter, sans-serif';
+      ctx.fillText('Small steps. Big confidence. A whole new world.', 84, 188);
+
+      // Student Identity Strip
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(42, 230, W - 84, 96);
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.beginPath();
+      ctx.moveTo(42, 326);
+      ctx.lineTo(W - 42, 326);
+      ctx.stroke();
+
+      // Avatar circle
+      roundRectPath(ctx, 84, 248, 60, 60, 16);
+      ctx.fillStyle = '#FDE68A';
+      ctx.fill();
+      ctx.font = '32px sans-serif';
+      ctx.fillText('🦁', 97, 290);
+
+      ctx.fillStyle = '#112D52';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillText(name, 162, 276);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('MY ADVENTURE STARTED  ·  ' + formatDisplayDate(state.startDate), 162, 302);
+
+      // Level pill
+      roundRectPath(ctx, W - 210, 258, 126, 40, 20);
+      ctx.fillStyle = '#EFF6FF';
+      ctx.fill();
+      ctx.strokeStyle = '#BFDBFE';
+      ctx.stroke();
+      ctx.fillStyle = '#0369A1';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.level.toUpperCase(), W - 147, 284);
+      ctx.textAlign = 'left';
+
+      // Progress bar
+      ctx.fillStyle = '#112D52';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText('MY LEVEL PROGRESS', 84, 372);
+      ctx.fillStyle = '#0284C7';
+      ctx.textAlign = 'right';
+      ctx.fillText(stats.pct + '% COMPLETE', W - 84, 372);
+      ctx.textAlign = 'left';
+
+      roundRectPath(ctx, 84, 388, W - 168, 18, 9);
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fill();
+      if (stats.pct > 0) {
+        const pw = Math.max(24, ((W - 168) * stats.pct) / 100);
+        roundRectPath(ctx, 84, 388, pw, 18, 9);
+        const grad = ctx.createLinearGradient(84, 0, W - 84, 0);
+        grad.addColorStop(0, '#0EA5E9');
+        grad.addColorStop(0.5, '#0D9488');
+        grad.addColorStop(1, '#F59E0B');
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Special Moments Title
+      ctx.fillStyle = '#112D52';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText('🌟  MY SPECIAL MOMENTS', 84, 456);
+
+      const allMoments = [
+        ...MOMENT_DEFS.map(m => ({ ...m, unlocked: !!state.moments[m.id] })),
+        { cardTitle: 'UNIT EXPLORER', cardDesc: 'I completed a unit', emoji: '🧩', color: '#2563EB', bg: '#EFF6FF', unlocked: stats.unitExplorerUnlocked },
+        { cardTitle: 'LEVEL CHAMPION', cardDesc: 'I finished my level', emoji: '🏆', color: '#059669', bg: '#ECFDF5', unlocked: stats.levelChampionUnlocked }
+      ];
+
+      const mw = (W - 168 - 40) / 3;
+      const mh = 130;
+      allMoments.forEach((m, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const x = 84 + col * (mw + 20);
+        const y = 476 + row * (mh + 18);
+
+        roundRectPath(ctx, x, y, mw, mh, 18);
+        ctx.fillStyle = m.unlocked ? m.bg : '#F8FAFC';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = m.unlocked ? m.color : '#CBD5E1';
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '34px sans-serif';
+        ctx.globalAlpha = m.unlocked ? 1 : 0.35;
+        ctx.fillText(m.emoji, x + mw / 2, y + 54);
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = m.unlocked ? m.color : '#94A3B8';
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText(m.cardTitle, x + mw / 2, y + 88);
+
+        ctx.fillStyle = m.unlocked ? '#475569' : '#94A3B8';
+        ctx.font = '14px Inter, sans-serif';
+        ctx.fillText(m.cardDesc, x + mw / 2, y + 110);
+        ctx.textAlign = 'left';
+      });
+
+      // Unit Trail Title
+      const unitStartY = 476 + 2 * (mh + 18) + 34;
+      ctx.fillStyle = '#112D52';
+      ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText('🧭  MY UNIT TRAIL', 84, unitStartY);
+
+      const uw = (W - 168 - 54) / 4;
+      const uh = 96;
+      for (let i = 0; i < stats.n; i++) {
+        const done = !!state.units[i];
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const x = 84 + col * (uw + 18);
+        const y = unitStartY + 20 + row * (uh + 16);
+        const numStr = String(i + 1).padStart(2, '0');
+
+        roundRectPath(ctx, x, y, uw, uh, 16);
+        ctx.fillStyle = done ? '#F0FDFA' : '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = done ? 2 : 1.5;
+        ctx.strokeStyle = done ? '#14B8A6' : '#E2E8F0';
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '24px sans-serif';
+        ctx.fillText(done ? '✅' : '🔒', x + uw / 2, y + 38);
+
+        ctx.fillStyle = done ? '#112D52' : '#94A3B8';
+        ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText('UNIT ' + numStr, x + uw / 2, y + 64);
+
+        ctx.fillStyle = done ? '#0F766E' : '#94A3B8';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.fillText(done ? 'Completed ★' : 'Not yet', x + uw / 2, y + 83);
+        ctx.textAlign = 'left';
+      }
+
+      // Footer
+      ctx.fillStyle = '#64748B';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('51Talk · My English Adventure Passport', W / 2, H - 64);
+      ctx.textAlign = 'left';
+
+      const link = document.createElement('a');
+      const safeName = name.replace(/[^a-zA-Z0-9_-]+/g, '_');
+      link.download = '51Talk_Passport_' + safeName + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    document.getElementById('btn-download').addEventListener('click', downloadPassportCard);
 
     document.getElementById('btn-toggle-sound').addEventListener('click', () => {
       soundEnabled = !soundEnabled;
