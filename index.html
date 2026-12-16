@@ -1,289 +1,875 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Adventure Passport | 51Talk</title>
-<style>
-:root{
-  --navy:#14284b;--blue:#2864d7;--cyan:#55c8d8;--coral:#ff806d;
-  --gold:#f5bf4f;--ink:#20304b;--muted:#71809a;--paper:#fffdf7;
-  --line:#e8edf4;--bg:#f3f6fb;--green:#37aa86;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink)}
-button,input,select{font:inherit}
-.app{max-width:1440px;margin:auto;padding:26px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 8px 18px #2864d733}
-.brand h1{font-size:19px;margin:0;color:var(--navy);direction:ltr;text-align:right}
-.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.top-pill{background:#e7f6f8;color:#167c8c;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}
-.layout{display:grid;grid-template-columns:minmax(330px,.85fr) minmax(520px,1.35fr);gap:22px;align-items:start}
-.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px #1b37620b;overflow:hidden}
-.panel-head{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.panel-head h2{margin:0;font-size:17px;color:var(--navy)}
-.panel-head p{margin:5px 0 0;font-size:12px;color:var(--muted)}
-.panel-body{padding:20px 22px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:12px;font-weight:800;color:#53627b;margin-bottom:7px}
-.field input,.field select{width:100%;border:1px solid #dfe6ef;background:#fbfcfe;border-radius:11px;padding:11px 12px;outline:none;color:var(--ink)}
-.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2864d71a}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.section-label{font-size:12px;font-weight:900;color:var(--navy);margin:22px 0 11px;display:flex;align-items:center;gap:8px}
-.section-label:after{content:"";height:1px;background:var(--line);flex:1}
-.achievement-list{display:grid;gap:9px}
-.achievement{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:13px;padding:10px 11px;transition:.2s;background:#fff}
-.achievement:hover{border-color:#b9c9e7;transform:translateY(-1px)}
-.achievement.done{background:#f1fbf8;border-color:#b9e8d9}
-.achievement input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
-.ach-icon{width:35px;height:35px;border-radius:11px;background:#fff3dd;display:grid;place-items:center;font-size:19px;flex-shrink:0}
-.achievement.done .ach-icon{background:#dff6ed}
-.ach-copy{flex:1;min-width:0}
-.ach-copy strong{display:block;font-size:12px;color:var(--navy)}
-.ach-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.ach-tag{font-size:9px;color:#8793a7;white-space:nowrap}
-.actions{display:flex;gap:9px;margin-top:19px;flex-wrap:wrap}
-.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;font-size:12px;cursor:pointer;transition:.2s}
-.btn:hover{transform:translateY(-2px)}
-.primary{background:var(--blue);color:white;box-shadow:0 7px 16px #2864d733}
-.secondary{background:#eef2f8;color:#53627b}
-.danger{background:#fff0ee;color:#d45e50}
-.hint{font-size:11px;line-height:1.7;color:var(--muted);margin:14px 0 0;background:#f7f9fc;border-radius:11px;padding:11px 12px}
-.preview-wrap{padding:20px;background:linear-gradient(135deg,#edf5ff,#f8fbff)}
-.preview-toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px}
-.preview-toolbar strong{font-size:13px;color:var(--navy)}
-.preview-toolbar span{font-size:11px;color:var(--muted)}
-.passport{position:relative;max-width:760px;margin:auto;background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 18px 45px #1c31521f;border:1px solid #f0e9d9;direction:ltr}
-.passport-top{position:relative;padding:25px 28px 22px;background:linear-gradient(120deg,#14284b,#244e89);color:white;overflow:hidden}
-.passport-top:before,.passport-top:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:210px;height:210px;right:-45px;top:-125px}
-.passport-top:after{width:150px;height:150px;right:85px;top:-100px}
-.top-content{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
-.kicker{font-size:9px;letter-spacing:2px;color:#9ce6ee;font-weight:900}
-.passport-title{font-size:27px;font-weight:950;letter-spacing:.3px;margin:7px 0 4px}
-.passport-sub{font-size:11px;color:#d4e3f7}
-.stamp-logo{width:58px;height:58px;border:1px dashed #ffffff9c;border-radius:50%;display:grid;place-items:center;font-size:26px;transform:rotate(9deg);background:#ffffff10}
-.student-strip{display:flex;align-items:center;gap:12px;padding:17px 26px;border-bottom:1px dashed #e5ddcc}
-.avatar{width:47px;height:47px;border-radius:15px;background:linear-gradient(135deg,#ffcf80,#ff8b79);display:grid;place-items:center;font-size:26px}
-.student-meta{flex:1;min-width:0}
-.student-name{font-size:17px;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.student-sub{font-size:10px;color:#8993a2;margin-top:4px}
-.level-chip{border-radius:30px;background:#eaf4ff;color:#2d65bd;padding:7px 11px;font-size:10px;font-weight:900;white-space:nowrap}
-.passport-content{padding:20px 26px 25px}
-.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
-.progress-row strong{font-size:12px;color:var(--navy)}
-.progress-row span{font-size:11px;color:#738198;font-weight:800}
-.progress-track{height:9px;background:#e9edf3;border-radius:20px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:20px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.progress-caption{font-size:9px;color:#8993a2;margin-top:7px}
-.adventure-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
-.adventure-heading h3{font-size:13px;margin:0;color:var(--navy)}
-.adventure-heading span{font-size:9px;color:#9a8b6c;font-weight:800;letter-spacing:.8px}
-.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.stamp{min-height:104px;border:1.5px dashed #d9d6cd;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 6px;position:relative;background:#fffefa;transition:.3s}
-.stamp .stamp-icon{font-size:28px;filter:grayscale(1);opacity:.35;transition:.3s}
-.stamp strong{font-size:10px;color:#9a9a95;margin-top:6px;transition:.3s}
-.stamp small{font-size:8px;color:#b1ada3;margin-top:3px}
-.stamp.earned{border:1.5px solid #f1c96c;background:#fff9e9;animation:stampIn .55s cubic-bezier(.2,1.5,.5,1) both}
-.stamp.earned .stamp-icon{filter:none;opacity:1;animation:pop .55s .1s both}
-.stamp.earned strong{color:#9b6b16}
-.stamp.earned small{color:#ad8b4c}
-.stamp.earned:after{content:"✓";position:absolute;top:6px;right:8px;width:16px;height:16px;border-radius:50%;background:#37aa86;color:white;font-size:10px;display:grid;place-items:center;font-weight:900}
-.unit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.unit{border:1px solid #e5e9ef;border-radius:12px;padding:10px 6px;text-align:center;background:#fff;transition:.3s;position:relative}
-.unit .unit-icon{font-size:20px;display:block;margin-bottom:5px;filter:grayscale(1);opacity:.35}
-.unit b{font-size:9px;color:#8c97a8;display:block}
-.unit small{font-size:8px;color:#a5adba;display:block;margin-top:3px}
-.unit.done{background:#f0fbf7;border-color:#a9e2cf;animation:stampIn .5s both}
-.unit.done .unit-icon{filter:none;opacity:1}
-.unit.done b{color:#218364}
-.unit.done small{color:#4c9d83}
-.level-complete{display:none;margin-top:16px;border-radius:15px;padding:14px;background:linear-gradient(100deg,#fff2c9,#ffdf9c);text-align:center;color:#875b0c;animation:stampIn .6s both}
-.level-complete.show{display:block}
-.level-complete strong{display:block;font-size:14px}
-.level-complete span{font-size:10px;display:block;margin-top:4px}
-.passport-footer{margin-top:18px;padding-top:13px;border-top:1px dashed #e4ddce;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.footer-note{font-size:9px;color:#9b968b;line-height:1.5}
-.signature{font-family:Georgia,serif;font-style:italic;color:#3e699c;font-size:17px;transform:rotate(-5deg)}
-.preview-footnote{text-align:center;color:#8793a7;font-size:10px;margin:12px 0 0}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#14284b;color:white;padding:12px 18px;border-radius:30px;font-size:12px;box-shadow:0 10px 30px #14284b33;opacity:0;pointer-events:none;transition:.3s;z-index:10}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.confetti{position:fixed;top:-15px;width:8px;height:12px;z-index:20;pointer-events:none;animation:fall 1.7s linear forwards}
-@keyframes stampIn{0%{transform:scale(.7) rotate(-5deg);opacity:0}70%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1);opacity:1}}
-@keyframes pop{0%{transform:scale(.2) rotate(-25deg)}70%{transform:scale(1.3) rotate(8deg)}100%{transform:scale(1)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.1}}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.preview-panel{order:-1}.app{padding:14px}.passport{max-width:100%}}
-@media(max-width:540px){.two{grid-template-columns:1fr}.stamps{grid-template-columns:repeat(2,1fr)}.unit-grid{grid-template-columns:repeat(3,1fr)}.passport-top{padding:20px}.passport-title{font-size:22px}.passport-content{padding:17px}.student-strip{padding:14px 17px}.panel-body{padding:17px}.topbar{align-items:flex-start}.top-pill{font-size:10px}}
-@media print{body{background:#fff}.app{padding:0;max-width:none}.topbar,.control-panel,.preview-toolbar,.preview-footnote{display:none!important}.layout{display:block}.preview-wrap{padding:0;background:#fff}.passport{box-shadow:none;border:1px solid #ddd;max-width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.preview-panel{border:0;box-shadow:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>51Talk · My English Adventure Passport</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&family=Cairo:wght@500;600;700;800&display=swap');
+
+    :root {
+      --navy: #112D52;
+      --navy-dark: #0B1F3A;
+      --teal: #0D9488;
+      --gold: #F59E0B;
+      --coral: #E05A47;
+      --paper: #FFFDF8;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #F1F5F9;
+      color: #0F172A;
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+    }
+
+    .font-arabic {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Clean Passport Paper */
+    .passport-paper {
+      background-color: var(--paper);
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+    }
+
+    /* 3D Passport Cover */
+    .passport-stage {
+      perspective: 1800px;
+    }
+
+    .passport-cover-card {
+      background: linear-gradient(145deg, #112D52 0%, #173B6B 55%, #0B1F3A 100%);
+      box-shadow:
+        0 25px 50px -12px rgba(17, 45, 82, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15),
+        inset 0 0 0 10px rgba(245, 158, 11, 0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .passport-cover-card.opening {
+      transform: rotateY(-105deg) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gold-foil {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 45%, #D97706 75%, #FCD34D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Stamp Slam Animation */
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: scale(2.1) rotate(-18deg) translateY(-14px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(0.92) rotate(3deg) translateY(2px);
+      }
+      82% {
+        transform: scale(1.04) rotate(-2deg) translateY(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg) translateY(0);
+      }
+    }
+
+    .stamp-animate {
+      animation: stampSlam 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+    }
+
+    .pulse-gold {
+      animation: pulseRing 2.2s infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-slide-up {
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .moment-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .moment-card.unlocked:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(17, 45, 82, 0.14);
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      #passport-cover-view { display: none !important; }
+      #passport-spread-view { display: block !important; }
+      .passport-paper { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+    }
+  </style>
 </head>
-<body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">✦</div>
-      <div><h1>ENGLISH ADVENTURE PASSPORT</h1><p>Student achievement studio · 51Talk concept</p></div>
+<body class="antialiased selection:bg-teal-200 selection:text-slate-900">
+
+  <!-- Top Mode Switcher Bar -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-[#112D52] flex items-center justify-center text-amber-400 shrink-0">
+          <i data-lucide="plane" class="w-4 h-4"></i>
+        </div>
+        <span class="font-display font-bold text-slate-800 text-sm sm:text-base truncate">51Talk · Adventure Passport</span>
+      </div>
+
+      <!-- Mode Tabs: Preview vs Control Panel -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+        <button id="btn-mode-preview" type="button"
+          class="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#112D52] text-white shadow-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>Kid Preview</span>
+        </button>
+        <button id="btn-mode-edit" type="button"
+          class="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900 font-arabic">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+          <span>لوحة التحكم</span>
+        </button>
+      </div>
     </div>
-    <div class="top-pill">✦ Celebrate every little win</div>
   </header>
 
-  <main class="layout">
-    <section class="panel control-panel">
-      <div class="panel-head"><div><h2>لوحة التحكم</h2><p>أضف إنجازات الطالب وشاهد الباسبور يتحدث مباشرة</p></div><span>⚙️</span></div>
-      <div class="panel-body">
-        <div class="two">
-          <div class="field"><label for="studentName">اسم الطالب</label><input id="studentName" value="Little Explorer" maxlength="28"></div>
-          <div class="field"><label for="studentLevel">المستوى الحالي</label><select id="studentLevel"><option>Starter</option><option selected>Level 1</option><option>Level 2</option><option>Level 3</option><option>Level 4</option><option>Level 5</option><option>Level 6</option><option>Level 7</option><option>Level 8</option></select></div>
-        </div>
-        <div class="two">
-          <div class="field"><label for="startDate">تاريخ البداية</label><input id="startDate" type="date"></div>
-          <div class="field"><label for="unitCount">عدد وحدات المستوى</label><select id="unitCount"><option>4</option><option selected>8</option><option>10</option><option>12</option></select></div>
-        </div>
+  <!-- ========================================================= -->
+  <!-- VIEW 1: CLEAN KID & PARENT ANIMATED PREVIEW               -->
+  <!-- ========================================================= -->
+  <main id="view-preview" class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        <div class="section-label">رحلة البداية</div>
-        <div class="achievement-list" id="milestoneList">
-          <label class="achievement"><input type="checkbox" data-stamp="firstLesson"><span class="ach-icon">🎒</span><span class="ach-copy"><strong>حضر أول حصة</strong><small>First lesson completed</small></span><span class="ach-tag">FIRST STEP</span></label>
-          <label class="achievement"><input type="checkbox" data-stamp="routine"><span class="ach-icon">🗓️</span><span class="ach-copy"><strong>انتظم في جدول الحصص</strong><small>Built a learning routine</small></span><span class="ach-tag">ROUTINE</span></label>
-          <label class="achievement"><input type="checkbox" data-stamp="speaking"><span class="ach-icon">🗣️</span><span class="ach-copy"><strong>تحدث بالإنجليزية لأول مرة بثقة</strong><small>Spoke up with confidence</small></span><span class="ach-tag">SPEAKING</span></label>
-          <label class="achievement"><input type="checkbox" data-stamp="parent"><span class="ach-icon">💌</span><span class="ach-copy"><strong>شارك إنجازه مع ولي الأمر</strong><small>Shared a proud learning moment</small></span><span class="ach-tag">FAMILY</span></label>
+    <!-- Stage A: 3D Passport Cover -->
+    <section id="passport-cover-view" class="passport-stage flex flex-col items-center justify-center py-4 sm:py-8">
+      <div id="cover-card" class="passport-cover-card relative w-full max-w-md rounded-3xl p-8 sm:p-10 text-center text-white overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-black/40 to-transparent"></div>
+        <div class="absolute top-6 right-6 w-12 h-12 rounded-full border border-white/15 flex items-center justify-center text-sky-300/70">
+          <i data-lucide="plane" class="w-5 h-5"></i>
         </div>
 
-        <div class="section-label">إنجاز الوحدات التعليمية</div>
-        <div class="achievement-list" id="unitControls"></div>
-
-        <div class="section-label">إنجاز المستوى</div>
-        <label class="achievement"><input type="checkbox" id="levelComplete"><span class="ach-icon">🏆</span><span class="ach-copy"><strong>أكمل المستوى بالكامل</strong><small>Level completed successfully</small></span><span class="ach-tag">BIG WIN</span></label>
-
-        <div class="actions">
-          <button class="btn primary" id="celebrateBtn">✨ احتفل بآخر إنجاز</button>
-          <button class="btn secondary" id="printBtn">🖨️ طباعة الباسبور</button>
-          <button class="btn danger" id="resetBtn">إعادة ضبط</button>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold tracking-widest uppercase mb-6">
+          51Talk · My Learning Journey
         </div>
-        <p class="hint">💡 الفكرة: كل ختم يُمنح عند تحقق إنجاز تعليمي واضح، وليس لمجرد الحضور. يمكن للمدرس أو فريق Customer Success تحديث الباسبور بعد التأكد من الإنجاز.</p>
+
+        <div class="mx-auto w-24 h-24 rounded-full bg-gradient-to-br from-amber-300/20 to-sky-400/10 border-2 border-amber-400/60 flex items-center justify-center mb-5 float-slow shadow-lg">
+          <span class="text-4xl">🌟</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight gold-foil mb-2">
+          MY ENGLISH<br/>ADVENTURE PASSPORT
+        </h1>
+        <p class="text-slate-300 text-xs sm:text-sm mb-6">Small steps. Big confidence. A whole new world.</p>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 mb-6 text-left flex items-center justify-between">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold">Explorer</div>
+            <div id="cover-name" class="text-lg font-bold text-white font-display">Little Explorer</div>
+          </div>
+          <span id="cover-level" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">
+            LEVEL 1
+          </span>
+        </div>
+
+        <button id="btn-open-passport" type="button"
+          class="pulse-gold w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-[#112D52] font-bold text-base shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+          <span>Open My Passport</span>
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </button>
       </div>
     </section>
 
-    <section class="panel preview-panel">
-      <div class="panel-head"><div><h2>معاينة الباسبور</h2><p>هذا هو الشكل الذي يمكن مشاركته مع الطفل وولي الأمر</p></div><span>👀 LIVE PREVIEW</span></div>
-      <div class="preview-wrap">
-        <div class="preview-toolbar"><strong>THE ADVENTURE SO FAR</strong><span>Live preview · updates instantly</span></div>
-        <article class="passport" id="passport">
-          <div class="passport-top">
-            <div class="top-content">
-              <div><div class="kicker">51TALK · MY LEARNING JOURNEY</div><div class="passport-title">MY ENGLISH<br>ADVENTURE PASSPORT</div><div class="passport-sub">Small steps. Big confidence. A whole new world.</div></div>
-              <div class="stamp-logo">✈️</div>
-            </div>
-          </div>
-          <div class="student-strip">
-            <div class="avatar">🧒</div>
-            <div class="student-meta"><div class="student-name" id="previewName">Little Explorer</div><div class="student-sub">MY ADVENTURE STARTED · <span id="previewDate">TODAY</span></div></div>
-            <div class="level-chip" id="previewLevel">LEVEL 1</div>
-          </div>
-          <div class="passport-content">
-            <div class="progress-row"><strong>MY LEVEL PROGRESS</strong><span id="progressText">0% COMPLETE</span></div>
-            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-            <div class="progress-caption" id="progressCaption">Your adventure is just beginning. Let’s collect your first star!</div>
+    <!-- Stage B: Clean, Uncluttered Passport Spread -->
+    <section id="passport-spread-view" class="hidden">
+      <!-- Subtle Action Bar -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <button id="btn-close-cover" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition cursor-pointer">
+            <i data-lucide="book" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span>Close Cover</span>
+          </button>
+          <button id="btn-replay" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#112D52] hover:bg-[#193F70] text-white text-xs font-semibold shadow-sm transition active:scale-95 cursor-pointer">
+            <i data-lucide="play" class="w-3.5 h-3.5 fill-current text-amber-300"></i>
+            <span>Play Animation</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-toggle-sound" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition cursor-pointer">
+            <i id="icon-sound" data-lucide="volume-2" class="w-3.5 h-3.5 text-teal-600"></i>
+            <span id="label-sound">Sound On</span>
+          </button>
+          <button id="btn-print" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
 
-            <div class="adventure-heading"><h3>🌟 MY SPECIAL MOMENTS</h3><span>ACHIEVEMENT STAMPS</span></div>
-            <div class="stamps">
-              <div class="stamp" id="stamp-firstLesson"><span class="stamp-icon">🎒</span><strong>FIRST CLASS!</strong><small>I took my first step</small></div>
-              <div class="stamp" id="stamp-routine"><span class="stamp-icon">🗓️</span><strong>ROUTINE BUILDER</strong><small>I kept showing up</small></div>
-              <div class="stamp" id="stamp-speaking"><span class="stamp-icon">🗣️</span><strong>BRAVE SPEAKER</strong><small>I used my English</small></div>
-              <div class="stamp" id="stamp-parent"><span class="stamp-icon">💌</span><strong>FAMILY HIGH-FIVE</strong><small>We celebrated together</small></div>
-              <div class="stamp" id="stamp-units"><span class="stamp-icon">🧩</span><strong>UNIT EXPLORER</strong><small>I completed a unit</small></div>
-              <div class="stamp" id="stamp-level"><span class="stamp-icon">🏆</span><strong>LEVEL CHAMPION</strong><small>I finished my level</small></div>
-            </div>
+      <!-- Main Passport Card -->
+      <div class="passport-paper rounded-3xl border border-slate-200/90 overflow-hidden">
 
-            <div class="adventure-heading"><h3>🧭 MY UNIT TRAIL</h3><span>ONE UNIT AT A TIME</span></div>
-            <div class="unit-grid" id="unitTrail"></div>
-            <div class="level-complete" id="levelBanner"><strong>🎉 LEVEL UNLOCKED — YOU DID IT!</strong><span>You completed this level. Your next adventure is waiting!</span></div>
-            <div class="passport-footer">
-              <div class="footer-note">Keep exploring, keep speaking, keep shining.<br>Every completed step deserves to be celebrated.</div>
-              <div class="signature">My teacher ✦</div>
+        <!-- Navy Hero Header (Inspired by Reference 2) -->
+        <div class="bg-[#112D52] text-white px-6 sm:px-8 py-7 relative overflow-hidden">
+          <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full border border-white/10 pointer-events-none"></div>
+          <div class="absolute right-6 top-6 w-14 h-14 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-sky-300">
+            <i data-lucide="plane" class="w-6 h-6"></i>
+          </div>
+
+          <div class="text-[11px] font-bold tracking-widest uppercase text-sky-300 mb-1.5">
+            51TALK · MY LEARNING JOURNEY
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            MY ENGLISH<br class="sm:hidden" /> ADVENTURE PASSPORT
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-2">
+            Small steps. Big confidence. A whole new world.
+          </p>
+        </div>
+
+        <!-- Student Identity Strip -->
+        <div class="bg-white px-6 sm:px-8 py-4 border-b border-dashed border-slate-200 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-200 to-orange-200 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+              🦁
+            </div>
+            <div class="min-w-0">
+              <div id="prev-name" class="font-display text-lg sm:text-xl font-bold text-[#112D52] truncate">Little Explorer</div>
+              <div id="prev-date" class="text-[11px] font-semibold tracking-wide uppercase text-slate-400">MY ADVENTURE STARTED · 16 DEC 2026</div>
             </div>
           </div>
-        </article>
-        <div class="preview-footnote">A keepsake of progress — not a test score. Every stamp celebrates a real learning moment.</div>
+          <span id="prev-level" class="px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-extrabold tracking-wide uppercase shrink-0">
+            LEVEL 1
+          </span>
+        </div>
+
+        <!-- Level Progress Bar -->
+        <div class="px-6 sm:px-8 pt-6 pb-2">
+          <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider mb-2">
+            <span class="text-[#112D52]">MY LEVEL PROGRESS</span>
+            <span id="prev-pct" class="text-sky-600">0% COMPLETE</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+            <div id="prev-bar" class="h-full bg-gradient-to-r from-sky-500 via-teal-500 to-amber-400 rounded-full transition-all duration-700" style="width: 0%;"></div>
+          </div>
+          <p id="prev-status-msg" class="text-xs text-slate-500 mt-2">
+            Your adventure is just beginning. Let's collect your first star!
+          </p>
+        </div>
+
+        <!-- Section 1: MY SPECIAL MOMENTS (6 Clean Cards) -->
+        <div class="px-6 sm:px-8 py-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#112D52] flex items-center gap-2">
+              <span class="text-base">🌟</span>
+              <span>MY SPECIAL MOMENTS</span>
+            </h3>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ACHIEVEMENT STAMPS</span>
+          </div>
+
+          <div id="moments-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Section 2: MY UNIT TRAIL -->
+        <div class="px-6 sm:px-8 pt-2 pb-8">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#112D52] flex items-center gap-2">
+              <span class="text-base">🧭</span>
+              <span>MY UNIT TRAIL</span>
+            </h3>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ONE UNIT AT A TIME</span>
+          </div>
+
+          <div id="units-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
-</div>
-<div class="toast" id="toast">Achievement unlocked! ✨</div>
-<script>
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const unitControls = $('#unitControls');
-const unitTrail = $('#unitTrail');
-let lastCelebrated = null;
 
-function makeUnits(){
-  const count = Number($('#unitCount').value);
-  const old = new Set($$('#unitControls input:checked').map(x=>Number(x.dataset.unit)));
-  unitControls.innerHTML = '';
-  unitTrail.innerHTML = '';
-  for(let i=1;i<=count;i++){
-    const label=document.createElement('label');
-    label.className='achievement';
-    label.innerHTML=`<input type="checkbox" data-unit="${i}"><span class="ach-icon">🧩</span><span class="ach-copy"><strong>خلص الوحدة ${i}</strong><small>Unit ${i} completed</small></span><span class="ach-tag">UNIT ${String(i).padStart(2,'0')}</span>`;
-    unitControls.appendChild(label);
-    const tile=document.createElement('div');
-    tile.className='unit';tile.id=`unit-${i}`;
-    tile.innerHTML=`<span class="unit-icon">🔒</span><b>UNIT ${String(i).padStart(2,'0')}</b><small>Not yet</small>`;
-    unitTrail.appendChild(tile);
-    if(old.has(i)) label.querySelector('input').checked=true;
-  }
-  update();
-}
-function update(){
-  $('#previewName').textContent=$('#studentName').value.trim()||'Little Explorer';
-  $('#previewLevel').textContent=$('#studentLevel').value.toUpperCase();
-  const date=$('#startDate').value;
-  $('#previewDate').textContent=date?new Date(date+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'TODAY';
-  $$('[data-stamp]').forEach(input=>{
-    const card=input.closest('.achievement');
-    card.classList.toggle('done',input.checked);
-    const stamp=$('#stamp-'+input.dataset.stamp);
-    stamp.classList.toggle('earned',input.checked);
-    if(input.checked) lastCelebrated=stamp;
-  });
-  const completed=$$('#unitControls input:checked').map(x=>Number(x.dataset.unit));
-  completed.forEach(n=>{const t=$('#unit-'+n);if(t){t.classList.add('done');t.querySelector('.unit-icon').textContent='⭐';t.querySelector('small').textContent='Completed';}});
-  $$('#unitControls input:not(:checked)').forEach(input=>{const t=$('#unit-'+input.dataset.unit);if(t){t.classList.remove('done');t.querySelector('.unit-icon').textContent='🔒';t.querySelector('small').textContent='Not yet';}});
-  const count=Number($('#unitCount').value);
-  const pct=Math.round(completed.length/count*100);
-  $('#progressFill').style.width=pct+'%';
-  $('#progressText').textContent=pct+'% COMPLETE';
-  $('#progressCaption').textContent=pct===100?'Amazing! You explored every unit in this level!':completed.length?`${completed.length} of ${count} units completed. Keep going, ${$('#previewName').textContent.split(' ')[0]}!`:'Your adventure is just beginning. Let’s collect your first star!';
-  $('#stamp-units').classList.toggle('earned',completed.length>0);
-  $('#stamp-level').classList.toggle('earned',$('#levelComplete').checked);
-  $('#levelBanner').classList.toggle('show',$('#levelComplete').checked);
-  if($('#levelComplete').checked){$('#progressFill').style.width='100%';$('#progressText').textContent='LEVEL COMPLETE!';}
-  else if(completed.length===count){$('#progressCaption').textContent='All units completed — mark the level complete to earn your champion stamp!';}
-}
-function celebrate(){
-  const earned=$$('.stamp.earned');
-  const target=lastCelebrated||earned[earned.length-1]||$('#stamp-firstLesson');
-  target.classList.remove('earned');void target.offsetWidth;target.classList.add('earned');
-  const toast=$('#toast');toast.textContent='Achievement unlocked! ✨';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1900);
-  for(let i=0;i<32;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff806d','#55c8d8','#f5bf4f','#37aa86','#8d9cf3'][i%5];c.style.animationDelay=Math.random()*.45+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2300);}
-}
-$('#studentName').addEventListener('input',update);
-$('#studentLevel').addEventListener('change',update);
-$('#startDate').addEventListener('change',update);
-$('#unitCount').addEventListener('change',makeUnits);
-$('#milestoneList').addEventListener('change',update);
-$('#unitControls').addEventListener('change',update);
-$('#levelComplete').addEventListener('change',e=>{update();if(e.target.checked){lastCelebrated=$('#stamp-level');celebrate();}});
-$('#celebrateBtn').addEventListener('click',celebrate);
-$('#printBtn').addEventListener('click',()=>window.print());
-$('#resetBtn').addEventListener('click',()=>{
-  if(!confirm('هل تريد إعادة ضبط كل إنجازات الباسبور؟'))return;
-  $$('[data-stamp]').forEach(x=>x.checked=false);$('#levelComplete').checked=false;
-  $$('#unitControls input').forEach(x=>x.checked=false);update();
-});
-$('#startDate').value=new Date().toISOString().slice(0,10);
-makeUnits();
-</script>
+  <!-- ========================================================= -->
+  <!-- VIEW 2: SIMPLE RTL CONTROL PANEL (Inspired by Reference 1)-->
+  <!-- ========================================================= -->
+  <main id="view-edit" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 font-arabic" dir="rtl">
+    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg overflow-hidden">
+
+      <!-- Control Panel Header -->
+      <div class="px-6 sm:px-8 py-5 border-b border-slate-100 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">لوحة التحكم</h2>
+            <p class="text-xs sm:text-sm text-slate-500">أضف إنجازات الطالب وشاهد الباسبور يتحدث مباشرة</p>
+          </div>
+        </div>
+
+        <button id="btn-go-preview" type="button"
+          class="px-4 py-2 rounded-xl bg-[#112D52] hover:bg-[#1A4073] text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95 flex items-center gap-1.5 cursor-pointer shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+          <span>عرض الباسبور</span>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-7">
+        <!-- Top 4 Simple Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inp-name" class="block text-xs font-bold text-slate-600 mb-1.5">اسم الطالب</label>
+            <input id="inp-name" type="text" placeholder="Little Explorer"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm font-semibold text-slate-800 outline-none" />
+          </div>
+          <div>
+            <label for="inp-level" class="block text-xs font-bold text-slate-600 mb-1.5">المستوى الحالي</label>
+            <select id="inp-level"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm font-semibold text-slate-800 outline-none cursor-pointer">
+              <option value="Level 0">Level 0</option>
+              <option value="Level 1">Level 1</option>
+              <option value="Level 2">Level 2</option>
+              <option value="Level 3">Level 3</option>
+              <option value="Level 4">Level 4</option>
+              <option value="Level 5">Level 5</option>
+              <option value="Level 6">Level 6</option>
+            </select>
+          </div>
+          <div>
+            <label for="inp-date" class="block text-xs font-bold text-slate-600 mb-1.5">تاريخ البداية</label>
+            <input id="inp-date" type="date"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm font-semibold text-slate-800 outline-none" />
+          </div>
+          <div>
+            <label for="inp-units-count" class="block text-xs font-bold text-slate-600 mb-1.5">عدد وحدات المستوى</label>
+            <select id="inp-units-count"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-sm font-semibold text-slate-800 outline-none cursor-pointer">
+              <option value="4">4</option>
+              <option value="6">6</option>
+              <option value="8">8</option>
+              <option value="10">10</option>
+              <option value="12">12</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Section 1: رحلة البداية -->
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs font-extrabold text-slate-500">رحلة البداية</span>
+            <div class="h-px bg-slate-200 flex-1"></div>
+          </div>
+          <div id="edit-moments-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Section 2: إنجاز الوحدات التعليمية -->
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-xs font-extrabold text-slate-500">إنجاز الوحدات التعليمية</span>
+            <div class="h-px bg-slate-200 flex-1"></div>
+          </div>
+          <div id="edit-units-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="btn-demo" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+              تعبئة مثال تجريبي
+            </button>
+            <button id="btn-reset" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition cursor-pointer">
+              مسح الكل
+            </button>
+          </div>
+          <button id="btn-go-preview-bottom" type="button"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-500 hover:to-teal-600 text-white text-sm font-bold shadow transition active:scale-95 flex items-center gap-2 cursor-pointer">
+            <span>حفظ وتشغيل الأنيميشن</span>
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const MOMENT_DEFS = [
+      {
+        id: 'firstClass',
+        ar: 'حضر أول حصة',
+        enSub: 'First lesson completed',
+        tag: 'FIRST STEP',
+        cardTitle: 'FIRST CLASS!',
+        cardDesc: 'I took my first step',
+        emoji: '🎒',
+        color: '#EC4899',
+        bg: '#FDF2F8'
+      },
+      {
+        id: 'routine',
+        ar: 'انتظم في جدول الحصص',
+        enSub: 'Built a learning routine',
+        tag: 'ROUTINE',
+        cardTitle: 'ROUTINE BUILDER',
+        cardDesc: 'I kept showing up',
+        emoji: '📅',
+        color: '#0D9488',
+        bg: '#F0FDFA'
+      },
+      {
+        id: 'speaking',
+        ar: 'تحدث بالإنجليزية لأول مرة بثقة',
+        enSub: 'Spoke up with confidence',
+        tag: 'SPEAKING',
+        cardTitle: 'BRAVE SPEAKER',
+        cardDesc: 'I used my English',
+        emoji: '🗣️',
+        color: '#6366F1',
+        bg: '#EEF2FF'
+      },
+      {
+        id: 'family',
+        ar: 'شارك إنجازه مع ولي الأمر',
+        enSub: 'Shared a proud learning moment',
+        tag: 'FAMILY',
+        cardTitle: 'FAMILY HIGH-FIVE',
+        cardDesc: 'We celebrated together',
+        emoji: '💌',
+        color: '#F59E0B',
+        bg: '#FFFBEB'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      name: 'Little Explorer',
+      level: 'Level 1',
+      startDate: '2026-12-16',
+      unitCount: 8,
+      moments: {
+        firstClass: true,
+        routine: true,
+        speaking: false,
+        family: false
+      },
+      units: [true, true, false, false, false, false, false, false, false, false, false, false]
+    };
+
+    const STORAGE_KEY = '51talk_passport_clean_v2';
+    let state = loadState();
+    let isCoverOpen = false;
+    let soundEnabled = true;
+    let replayTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Web Audio API Chime
+    let audioCtx = null;
+    function playChime(type = 'stamp') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = type === 'open' ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 987.77];
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.32);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    function fireConfetti(small = false) {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: small ? 35 : 85,
+        spread: small ? 55 : 75,
+        origin: { y: 0.6 },
+        colors: ['#0D9488', '#F59E0B', '#38BDF8', '#EC4899']
+      });
+    }
+
+    function formatDisplayDate(iso) {
+      if (!iso) return '16 DEC 2026';
+      const d = new Date(iso + 'T00:00:00');
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+    }
+
+    function switchMode(mode) {
+      const prevView = document.getElementById('view-preview');
+      const editView = document.getElementById('view-edit');
+      const btnPrev = document.getElementById('btn-mode-preview');
+      const btnEdit = document.getElementById('btn-mode-edit');
+
+      if (mode === 'preview') {
+        prevView.classList.remove('hidden');
+        editView.classList.add('hidden');
+        btnPrev.className = 'flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#112D52] text-white shadow-sm';
+        btnEdit.className = 'flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900 font-arabic';
+        renderPreview();
+      } else {
+        prevView.classList.add('hidden');
+        editView.classList.remove('hidden');
+        btnEdit.className = 'flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-[#112D52] text-white shadow-sm font-arabic';
+        btnPrev.className = 'flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900';
+        renderEditPanel();
+      }
+      lucide.createIcons();
+    }
+
+    function openPassport(animate = true) {
+      isCoverOpen = true;
+      const coverCard = document.getElementById('cover-card');
+      const coverView = document.getElementById('passport-cover-view');
+      const spreadView = document.getElementById('passport-spread-view');
+
+      playChime('open');
+      coverCard.classList.add('opening');
+      setTimeout(() => {
+        coverView.classList.add('hidden');
+        coverCard.classList.remove('opening');
+        spreadView.classList.remove('hidden');
+        spreadView.classList.add('fade-slide-up');
+        renderPreview(animate);
+        fireConfetti(true);
+      }, 420);
+    }
+
+    function closePassport() {
+      isCoverOpen = false;
+      if (replayTimer) { clearInterval(replayTimer); replayTimer = null; }
+      document.getElementById('passport-spread-view').classList.add('hidden');
+      document.getElementById('passport-cover-view').classList.remove('hidden');
+      renderPreview(false);
+    }
+
+    function getComputedStats() {
+      const n = Number(state.unitCount) || 8;
+      const unitsDone = state.units.slice(0, n).filter(Boolean).length;
+      const unitExplorerUnlocked = unitsDone >= 1;
+      const levelChampionUnlocked = unitsDone === n && n > 0;
+      const momentsDone =
+        MOMENT_DEFS.filter(m => state.moments[m.id]).length +
+        (unitExplorerUnlocked ? 1 : 0) +
+        (levelChampionUnlocked ? 1 : 0);
+      const totalItems = 4 + n;
+      const doneItems = MOMENT_DEFS.filter(m => state.moments[m.id]).length + unitsDone;
+      const pct = Math.round((doneItems / totalItems) * 100);
+      return { n, unitsDone, unitExplorerUnlocked, levelChampionUnlocked, momentsDone, pct };
+    }
+
+    function renderPreview(animate = false) {
+      const name = (state.name || '').trim() || 'Little Explorer';
+      const stats = getComputedStats();
+
+      document.getElementById('cover-name').textContent = name;
+      document.getElementById('cover-level').textContent = state.level.toUpperCase();
+      document.getElementById('prev-name').textContent = name;
+      document.getElementById('prev-date').textContent = `MY ADVENTURE STARTED · ${formatDisplayDate(state.startDate)}`;
+      document.getElementById('prev-level').textContent = state.level.toUpperCase();
+      document.getElementById('prev-pct').textContent = `${stats.pct}% COMPLETE`;
+      document.getElementById('prev-bar').style.width = `${stats.pct}%`;
+
+      const msgEl = document.getElementById('prev-status-msg');
+      if (stats.pct === 0) msgEl.textContent = "Your adventure is just beginning. Let's collect your first star!";
+      else if (stats.pct < 50) msgEl.textContent = `Great start! You've unlocked ${stats.momentsDone} special moments and ${stats.unitsDone} units.`;
+      else if (stats.pct < 100) msgEl.textContent = `Amazing progress! Keep going — you're ${stats.pct}% through ${state.level}!`;
+      else msgEl.textContent = `Woohoo! ${state.level} Champion — every single star and unit is complete!`;
+
+      // Render 6 Special Moments
+      const allMoments = [
+        ...MOMENT_DEFS.map(m => ({ ...m, unlocked: !!state.moments[m.id] })),
+        {
+          id: 'unitExplorer',
+          cardTitle: 'UNIT EXPLORER',
+          cardDesc: 'I completed a unit',
+          emoji: '🧩',
+          color: '#2563EB',
+          bg: '#EFF6FF',
+          unlocked: stats.unitExplorerUnlocked
+        },
+        {
+          id: 'levelChampion',
+          cardTitle: 'LEVEL CHAMPION',
+          cardDesc: 'I finished my level',
+          emoji: '🏆',
+          color: '#059669',
+          bg: '#ECFDF5',
+          unlocked: stats.levelChampionUnlocked
+        }
+      ];
+
+      const momentsGrid = document.getElementById('moments-grid');
+      momentsGrid.innerHTML = '';
+      allMoments.forEach((m, idx) => {
+        const card = document.createElement('div');
+        if (m.unlocked) {
+          card.className = 'moment-card unlocked rounded-2xl border-2 p-4 text-center cursor-pointer bg-white shadow-sm';
+          card.style.borderColor = m.color + '66';
+          card.style.backgroundColor = m.bg;
+          card.innerHTML = `
+            <div class="stamp-target mx-auto w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-2 ${animate ? 'opacity-0' : ''}">
+              ${m.emoji}
+            </div>
+            <div class="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wide" style="color:${m.color}">${m.cardTitle}</div>
+            <div class="text-[11px] font-medium text-slate-600 mt-0.5">${m.cardDesc}</div>
+          `;
+          if (animate) {
+            const target = card.querySelector('.stamp-target');
+            setTimeout(() => {
+              target.classList.remove('opacity-0');
+              target.classList.add('stamp-animate');
+              playChime('stamp');
+            }, idx * 180);
+          }
+          card.addEventListener('click', () => {
+            playChime('stamp');
+            fireConfetti(true);
+            card.querySelector('.stamp-target').classList.remove('stamp-animate');
+            void card.offsetWidth;
+            card.querySelector('.stamp-target').classList.add('stamp-animate');
+          });
+        } else {
+          card.className = 'moment-card rounded-2xl border border-dashed border-slate-300 bg-white/60 p-4 text-center opacity-70';
+          card.innerHTML = `
+            <div class="mx-auto w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-xl grayscale opacity-50 mb-2">
+              ${m.emoji}
+            </div>
+            <div class="font-display text-xs sm:text-sm font-bold uppercase tracking-wide text-slate-400">${m.cardTitle}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${m.cardDesc}</div>
+          `;
+        }
+        momentsGrid.appendChild(card);
+      });
+
+      // Render N Units
+      const unitsGrid = document.getElementById('units-grid');
+      unitsGrid.innerHTML = '';
+      for (let i = 0; i < stats.n; i++) {
+        const done = !!state.units[i];
+        const numStr = String(i + 1).padStart(2, '0');
+        const uCard = document.createElement('div');
+        if (done) {
+          uCard.className = 'moment-card unlocked rounded-2xl border-2 border-teal-400/70 bg-teal-50/70 p-3.5 text-center cursor-pointer shadow-sm';
+          uCard.innerHTML = `
+            <div class="unit-target mx-auto w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center mb-1.5 ${animate ? 'opacity-0' : ''}">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs font-extrabold text-[#112D52]">UNIT ${numStr}</div>
+            <div class="text-[11px] font-bold text-teal-700">Completed ★</div>
+          `;
+          if (animate) {
+            const target = uCard.querySelector('.unit-target');
+            setTimeout(() => {
+              target.classList.remove('opacity-0');
+              target.classList.add('stamp-animate');
+            }, (i + 3) * 140);
+          }
+          uCard.addEventListener('click', () => {
+            playChime('stamp');
+            fireConfetti(true);
+          });
+        } else {
+          uCard.className = 'rounded-2xl border border-slate-200 bg-white p-3.5 text-center opacity-75';
+          uCard.innerHTML = `
+            <div class="mx-auto w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            </div>
+            <div class="text-xs font-bold text-slate-400">UNIT ${numStr}</div>
+            <div class="text-[11px] text-slate-400">Not yet</div>
+          `;
+        }
+        unitsGrid.appendChild(uCard);
+      }
+
+      lucide.createIcons();
+    }
+
+    function replayAnimation() {
+      if (!isCoverOpen) return;
+      renderPreview(true);
+      setTimeout(() => fireConfetti(false), 650);
+    }
+
+    // Control Panel Rendering (Simple Checkboxes!)
+    function renderEditPanel() {
+      document.getElementById('inp-name').value = state.name || '';
+      document.getElementById('inp-level').value = state.level || 'Level 1';
+      document.getElementById('inp-date').value = state.startDate || '';
+      document.getElementById('inp-units-count').value = String(state.unitCount || 8);
+
+      const momentsList = document.getElementById('edit-moments-list');
+      momentsList.innerHTML = '';
+      MOMENT_DEFS.forEach((m) => {
+        const checked = !!state.moments[m.id];
+        const row = document.createElement('label');
+        row.className = `flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition cursor-pointer select-none ${
+          checked ? 'border-teal-300 bg-teal-50/40' : 'border-slate-200 bg-white hover:bg-slate-50'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <input type="checkbox" data-moment="${m.id}" ${checked ? 'checked' : ''} class="w-5 h-5 accent-teal-600 rounded cursor-pointer shrink-0" />
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0" style="background:${m.bg}">${m.emoji}</div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900 truncate">${m.ar}</div>
+              <div class="text-xs text-slate-500 font-sans">${m.enSub}</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-400 font-sans shrink-0">${m.tag}</span>
+        `;
+        row.querySelector('input').addEventListener('change', (e) => {
+          state.moments[m.id] = e.target.checked;
+          saveState();
+          renderEditPanel();
+        });
+        momentsList.appendChild(row);
+      });
+
+      const unitsList = document.getElementById('edit-units-list');
+      unitsList.innerHTML = '';
+      const n = Number(state.unitCount) || 8;
+      for (let i = 0; i < n; i++) {
+        const checked = !!state.units[i];
+        const numStr = String(i + 1).padStart(2, '0');
+        const row = document.createElement('label');
+        row.className = `flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition cursor-pointer select-none ${
+          checked ? 'border-teal-300 bg-teal-50/40' : 'border-slate-200 bg-white hover:bg-slate-50'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <input type="checkbox" data-unit="${i}" ${checked ? 'checked' : ''} class="w-5 h-5 accent-teal-600 rounded cursor-pointer shrink-0" />
+            <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center text-xl shrink-0">🧩</div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-900">خلص الوحدة ${i + 1}</div>
+              <div class="text-xs text-slate-500 font-sans">Unit ${i + 1} completed</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold tracking-wider uppercase text-slate-400 font-sans shrink-0">UNIT ${numStr}</span>
+        `;
+        row.querySelector('input').addEventListener('change', (e) => {
+          state.units[i] = e.target.checked;
+          saveState();
+          renderEditPanel();
+        });
+        unitsList.appendChild(row);
+      }
+      lucide.createIcons();
+    }
+
+    // Event Listeners
+    document.getElementById('btn-mode-preview').addEventListener('click', () => switchMode('preview'));
+    document.getElementById('btn-mode-edit').addEventListener('click', () => switchMode('edit'));
+    document.getElementById('btn-open-passport').addEventListener('click', () => openPassport(true));
+    document.getElementById('btn-close-cover').addEventListener('click', closePassport);
+    document.getElementById('btn-replay').addEventListener('click', replayAnimation);
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('label-sound').textContent = soundEnabled ? 'Sound On' : 'Muted';
+      document.getElementById('icon-sound').setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+      lucide.createIcons();
+    });
+
+    document.getElementById('inp-name').addEventListener('input', (e) => { state.name = e.target.value; saveState(); });
+    document.getElementById('inp-level').addEventListener('change', (e) => { state.level = e.target.value; saveState(); });
+    document.getElementById('inp-date').addEventListener('change', (e) => { state.startDate = e.target.value; saveState(); });
+    document.getElementById('inp-units-count').addEventListener('change', (e) => {
+      state.unitCount = Number(e.target.value);
+      saveState();
+      renderEditPanel();
+    });
+
+    function launchPreviewWithAnimation() {
+      switchMode('preview');
+      isCoverOpen = false;
+      document.getElementById('passport-spread-view').classList.add('hidden');
+      document.getElementById('passport-cover-view').classList.remove('hidden');
+      setTimeout(() => openPassport(true), 200);
+    }
+
+    document.getElementById('btn-go-preview').addEventListener('click', launchPreviewWithAnimation);
+    document.getElementById('btn-go-preview-bottom').addEventListener('click', launchPreviewWithAnimation);
+
+    document.getElementById('btn-demo').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderEditPanel();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state = {
+        name: 'Little Explorer',
+        level: 'Level 1',
+        startDate: new Date().toISOString().slice(0, 10),
+        unitCount: 8,
+        moments: { firstClass: false, routine: false, speaking: false, family: false },
+        units: Array(12).fill(false)
+      };
+      saveState();
+      renderEditPanel();
+    });
+
+    // Init
+    renderPreview(false);
+    lucide.createIcons();
+  </script>
 </body>
 </html>
